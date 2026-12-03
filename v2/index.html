@@ -521,6 +521,43 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .about__photo { max-width: 420px; }
   .about__facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+/* v2: planets are the map. A tag above each planet; a panel beside the planet the camera flew to */
+.ptags { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.ptag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 9px; border: 1px solid rgb(169 184 255 / 0.35); border-radius: 999px; background: rgb(6 8 18 / 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--fg); font: 500 10px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; cursor: pointer; opacity: 0; transition: border-color 0.2s, background 0.2s; will-change: transform, opacity; }
+.ptag i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: ptag 2.4s ease-out infinite; }
+.ptag:hover, .ptag.is-hot, .ptag:focus-visible { border-color: var(--accent); background: rgb(169 184 255 / 0.16); }
+@keyframes ptag { 0% { box-shadow: 0 0 0 0 rgb(169 184 255 / 0.5); } 70%, 100% { box-shadow: 0 0 0 7px rgb(169 184 255 / 0); } }
+.explore { position: fixed; z-index: 12; left: var(--gl); top: 50%; width: min(410px, calc(100vw - var(--gl) - var(--gr))); max-height: min(78vh, 660px); overflow-y: auto; overscroll-behavior: contain; padding: 20px 20px 18px; border: 1px solid var(--line); border-radius: 20px; background: rgb(5 7 16 / 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 30px 80px -30px #000; opacity: 0; transform: translate(-16px, -50%); transition: opacity 0.55s 0.25s, transform 0.55s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.explore.is-on { opacity: 1; transform: translate(0, -50%); }
+.explore__back { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--fg); font: 500 10px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.explore__back:hover, .explore__back:focus-visible { border-color: var(--accent); color: var(--accent); }
+.explore__kicker { margin: 16px 0 6px; font: 500 10px/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.explore__title { margin: 0; font: 700 clamp(1.3rem, 2.4vw, 1.9rem)/1.05 var(--display); letter-spacing: -0.02em; text-transform: uppercase; }
+.explore__line { margin: 10px 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.explore__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.explore__item { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: 14px; background: rgb(255 255 255 / 0.03); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.2s; }
+.explore__item:hover, .explore__item:focus-visible { border-color: var(--accent); background: rgb(169 184 255 / 0.08); transform: translateX(3px); }
+.explore__item img { width: 68px; height: 40px; object-fit: cover; border-radius: 8px; background: #0b0e1a; }
+.explore__item.is-tall img { height: 56px; }
+.explore__txt { min-width: 0; }
+.explore__txt b { display: block; font: 600 0.92rem/1.25 var(--display); }
+.explore__txt span { display: block; margin-top: 3px; font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
+.explore__item em { font: 500 10px/1 var(--mono); font-style: normal; letter-spacing: 0.12em; color: var(--accent); }
+.explore__item.is-track { grid-template-columns: 40px minmax(0, 1fr); }
+.explore__item[disabled] { opacity: 0.55; cursor: default; transform: none; }
+.explore__play { display: flex; align-items: flex-end; justify-content: center; gap: 3px; width: 40px; height: 40px; padding: 12px 0; border-radius: 50%; background: var(--accent); }
+.explore__play i { width: 3px; height: 40%; border-radius: 2px; background: var(--accent-ink); }
+.explore__play i:nth-child(2) { height: 70%; } .explore__play i:nth-child(3) { height: 50%; }
+.explore__item.is-playing .explore__play { background: #fff; }
+.explore__item.is-playing .explore__play i { animation: eqbar 0.8s ease-in-out infinite; }
+.explore__item.is-playing .explore__play i:nth-child(2) { animation-delay: -0.3s; } .explore__item.is-playing .explore__play i:nth-child(3) { animation-delay: -0.55s; }
+@keyframes eqbar { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+html.in-orbit .labels, html.in-orbit .hero, html.in-orbit .hold, html.in-orbit .welcome, html.in-orbit .finder, html.in-orbit #scene-label, html.in-orbit .swipe-hint, html.in-orbit .tap-play { opacity: 0 !important; pointer-events: none !important; }
+@media (max-width: 760px) {
+  .explore { left: 10px; right: 10px; top: auto; bottom: calc(var(--bottom) + 4px); width: auto; max-height: 54vh; transform: translateY(18px); }
+  .explore.is-on { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ptag i, .explore__item.is-playing .explore__play i { animation: none; } .explore { transition: opacity 0.2s; } }
 /* Touch screens: the 3D view takes every swipe itself (one swipe, one card), the page never pulls to refresh,
    and the buttons are big enough for a thumb */
 @media (pointer: coarse) {
@@ -679,6 +716,15 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   </div>
 </div>
 
+<div class="ptags" id="ptags" aria-label="Planets"></div>
+<section class="explore" id="explore" hidden aria-labelledby="explore-title">
+  <button class="explore__back" type="button" id="explore-back">← Back to the route</button>
+  <p class="explore__kicker" id="explore-kicker">Planet</p>
+  <h2 class="explore__title" id="explore-title"></h2>
+  <p class="explore__line" id="explore-line"></p>
+  <ul class="explore__list" id="explore-list"></ul>
+</section>
+
 <div class="lb" hidden role="dialog" aria-modal="true" aria-label="Video">
   <button type="button" class="lb__x" id="lb-x" aria-label="Close video">✕</button>
   <video controls playsinline preload="auto"></video>
@@ -788,6 +834,11 @@ function createSound(ctx, out) {
     assets: {},
     // the music steps back while he talks
     duck(t, v) { if (musicStarted) { musicG.gain.cancelScheduledValues(t); musicG.gain.setTargetAtTime(isOn ? MUSIC_LEVEL * (v ? 0.38 : 1) : 0, t, 0.25); } },
+    quiet(t, v) {
+      const k = v ? 0 : 1;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(isOn ? 0.5 * k : 0, t, 0.3);
+      if (musicStarted) { musicG.gain.cancelScheduledValues(t); musicG.gain.setTargetAtTime(isOn ? MUSIC_LEVEL * k : 0, t, 0.3); }
+    },
     stopVoice(t) { if (api.voiceSrc) { try { api.voiceSrc.stop(t); } catch (e) { /* already done */ } api.voiceSrc = null; } },
     voice(t) {
       if (!api.assets.voice) return;
@@ -1075,6 +1126,9 @@ function createSound(ctx, out) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 400);
   const isSmall = Math.min(innerWidth, innerHeight) < 600;
+  // light mode for weak phones (or ?lite=1): no bloom, pixel ratio 1, fewer small effects; ?lite=0 never switches
+  let lite = /[?&]lite=1/.test(location.search);
+  const liteOff = /[?&]lite=0/.test(location.search);
 
   const G = {
     uTime: { value: 0 },
@@ -1677,7 +1731,7 @@ function createSound(ctx, out) {
       void main(){
         vec3 p = vObj + uSeed;
         vec3 col;
-        float ocean = 0., land = 0.;
+        float ocean = 0., land = 0., waves = 0.;
         if (uKind < .5) {          // gas giant: bands that flow at different speeds by latitude, and a storm
           float sh = uTime*.045*(1. + .7*sin(vObj.y*9.));
           vec3 q = vec3(cos(sh)*vObj.x - sin(sh)*vObj.z, vObj.y, sin(sh)*vObj.x + cos(sh)*vObj.z) + uSeed;
@@ -1686,6 +1740,9 @@ function createSound(ctx, out) {
           col = mix(col, uC, smoothstep(.56, .8, fbm3(q*vec3(3., 14., 3.)))*.8);
           float storm = smoothstep(.2, .0, length(vec2(atan(q.z - uSeed, q.x - uSeed)*.45 - .6, (vObj.y + .22)*2.2)));
           col = mix(col, uC*1.4 + vec3(.15,.05,0.), storm*.7);
+        } else if (uKind > 3.5) {  // the sound planet: dark glass with rings of sound running over it
+          col = mix(vec3(.02,.03,.07), vec3(.05,.08,.16), fbm3(p*3.));
+          waves = smoothstep(.9, 1., .5 + .5*sin(vObj.y*34. - uTime*2.4 + fbm3(p*2.)*3.));
         } else if (uKind > 2.5) {  // earth: oceans with a sun glint, land by climate, ice caps; night side city lights
           float h = fbm3(p*2.3) + (fbm3(p*7.) - .5)*.25;
           land = smoothstep(.5, .53, h); ocean = 1. - land;
@@ -1711,7 +1768,8 @@ function createSound(ctx, out) {
         float rim = pow(1. - max(dot(N, normalize(vV)), 0.), 3.);
         vec3 c = col*(.035 + day*1.);
         c += uAtm*rim*(.12 + .9*smoothstep(-.35, .55, lit));
-        if (uKind > 2.5) {
+        c += vec3(.42,.6,1.)*waves*.75;
+        if (uKind > 2.5 && uKind < 3.5) {
           vec3 R = reflect(-uSun, N);
           c += vec3(1.,.95,.85)*pow(max(dot(R, normalize(vV)), 0.), 60.)*ocean*day*.9;
           c += vec3(1.,.72,.35)*step(.8, n3((vObj + uSeed)*95.))*land*(1. - day)*smoothstep(.75, .3, abs(vObj.y))*.8;
@@ -1755,7 +1813,8 @@ function createSound(ctx, out) {
     { kf: 5, dist: 110, right: 27.9, up: 14, r: 12.8, kind: 0, a: 0x4a2a8a, b: 0x9a6ad0, c: 0x2a1a5a, atm: 0xb48aff, seed: 9.4, ring: 0xc7b0ff, pull: 0.26 },
     { kf: 6, dist: 70, right: 29.1, up: 9.4, r: 6.1, kind: 1, a: 0x2a1410, b: 0xd2581e, c: 0xffb040, atm: 0xff7a3a, seed: 5.6, pull: 0.3 },
     { kf: RING0, dist: 190, right: -18, up: 22, r: 26, kind: 0, a: 0x2a6a8a, b: 0x9fd6e0, c: 0x1a3a5a, atm: 0x8fe3ff, seed: 3.3, ring: 0xbfe6ef, pull: 0.1, side: -1 },
-  ].forEach((o) => {
+  ].forEach((o) => addPlanet(o));
+  function addPlanet(o) {
     const g = new THREE.Group();
     const body = new THREE.Mesh(new THREE.SphereGeometry(o.r, isSmall ? 48 : 72, isSmall ? 32 : 48), planetMat(o));
     body.rotation.z = 0.25 + o.seed * 0.05;
@@ -1785,11 +1844,12 @@ function createSound(ctx, out) {
       g.add(clouds);
     }
     planets.push({ o, g, body, clouds, base: new THREE.Vector3(), kf: o.kf, pull: o.pull, spin: 0.04 + (o.seed % 1) * 0.04 });
-  });
+    return planets[planets.length - 1];
+  }
   function placePlanets(portrait) {
     planets.forEach((p) => {
       const o = p.o, ph = portrait && !o.keep;
-      p.base.copy(alongView(Math.min(o.kf, KF.length - 1), o.dist, ph ? 7 * (o.side || 1) : o.right, ph ? 17 : o.up));
+      p.base.copy(alongView(Math.min(o.kf, KF.length - 1), o.dist, ph ? (o.pr ?? 7 * (o.side || 1)) : o.right, ph ? (o.pu ?? 17) : o.up));
       p.g.position.copy(p.base);
       p.g.scale.setScalar(ph ? 0.6 : 1);
       // lit from the upper left as seen from its own stop, so it shows a lit face with the shadow to the right
@@ -1930,13 +1990,14 @@ function createSound(ctx, out) {
     sat.userData.beacon.material.opacity = Math.pow(Math.max(0, Math.sin(t * 3)), 12);
     planets.forEach((p) => {
       const near = Math.exp(-Math.pow((u - p.kf) / 1.3, 2));
-      p.g.position.copy(p.base).lerp(camera.position, p.pull * near);
+      if (orbit && orbit.p === p) p.g.position.copy(orbit.C);
+      else p.g.position.copy(p.base).lerp(camera.position, p.pull * near);
       p.body.rotation.y += p.spin * dt;
       if (p.clouds) p.clouds.rotation.y += p.spin * 1.5 * dt;
     });
     sun.position.copy(camera.position).addScaledVector(SUN_DIR, 230);
     meteors.forEach((me) => {
-      if (t > me.next && me.t0 < 0 && !reduce) {
+      if (t > me.next && me.t0 < 0 && !reduce && !lite) {
         camera.getWorldDirection(mFwd); mRight.crossVectors(mFwd, V3(0, 1, 0)).normalize();
         me.from.copy(camera.position).addScaledVector(mFwd, 110).addScaledVector(mRight, (rand() - 0.5) * 150).add(V3(0, 22 + rand() * 38, 0));
         me.dir.copy(mRight).multiplyScalar(rand() < 0.5 ? -1 : 1).add(V3(0, -0.55 - rand() * 0.3, 0)).normalize();
@@ -2435,7 +2496,7 @@ function createSound(ctx, out) {
     if (p >= 1) glide = null;
   }
   function settle() {
-    if (!touchUI || drag || glide || !lb.hidden || gatePhase !== 'gone') return;
+    if (!touchUI || drag || glide || !lb.hidden || orbit || gatePhase !== 'gone') return;
     const k = window.scrollY / stepPx();
     if (k > LAST + 0.5) return; // past the last reel: the page runs freely through About and contact
     const top = Math.round(k) * stepPx();
@@ -2445,7 +2506,7 @@ function createSound(ctx, out) {
     if ('onscrollend' in window) window.addEventListener('scrollend', settle);
     else window.addEventListener('scroll', () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 160); }, { passive: true });
     window.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'touch' || drag || gatePhase !== 'gone' || !lb.hidden) return;
+      if (e.pointerType !== 'touch' || drag || gatePhase !== 'gone' || !lb.hidden || orbit) return;
       if (e.target !== canvas && e.target.id !== 'hold') return;
       const now = performance.now();
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, at: window.scrollY / stepPx(), axis: null, resume: glide ? glide.top : null, pts: [[e.clientX, e.clientY, now]] };
@@ -2572,7 +2633,7 @@ function createSound(ctx, out) {
     ndc.set((px / innerWidth) * 2 - 1, -(py / innerHeight) * 2 + 1);
   }
   const raycaster = new THREE.Raycaster();
-  const canHold = () => gatePhase === 'gone' && u < 1.35 && !holdDone;
+  const canHold = () => gatePhase === 'gone' && u < 1.35 && !holdDone && !orbit;
   if (!CAPTURE) {
     // a finger is not a cursor: on touch the camera and the cards do not lean towards where it last was
     window.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') pointer(e.clientX, e.clientY); }, { passive: true });
@@ -2585,11 +2646,13 @@ function createSound(ctx, out) {
     document.getElementById('hold').addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && canHold()) { holding = true; e.preventDefault(); } });
     document.getElementById('hold').addEventListener('keyup', endHold);
     canvas.addEventListener('click', (e) => {
-      if (gatePhase !== 'gone' || performance.now() - Math.max(dragEndedAt, finderClosedAt) < 350) return;
+      if (gatePhase !== 'gone' || orbit || performance.now() - Math.max(dragEndedAt, finderClosedAt) < 350) return;
       if (!touchUI) pointer(e.clientX, e.clientY);
       splash(e.clientX, e.clientY);
       raycaster.setFromCamera({ x: (e.clientX / innerWidth) * 2 - 1, y: -(e.clientY / innerHeight) * 2 + 1 }, camera);
       const hit = raycaster.intersectObjects(panels.filter((p) => p.tab.visible).map((x) => x.mesh))[0];
+      const ph = pickPlanet();
+      if (ph && (!hit || ph.distance < hit.distance)) { enterOrbit(ph.p); return; }
       if (!hit) return;
       const i = hit.object.userData.index;
       // on touch a card at the side comes to the front first; the one in front plays
@@ -2756,7 +2819,7 @@ function createSound(ctx, out) {
   // ---------- Resize ----------
   function resize() {
     // sharper than before, but capped by pixel count so large screens stay smooth
-    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(3.4e6 / (innerWidth * innerHeight))));
+    const dpr = lite ? 1 : Math.max(1, Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(3.4e6 / (innerWidth * innerHeight))));
     renderer.setPixelRatio(dpr);
     renderer.setSize(innerWidth, innerHeight, false);
     if (composer) { composer.setPixelRatio(dpr); composer.setSize(innerWidth, innerHeight); }
@@ -3013,6 +3076,272 @@ function createSound(ctx, out) {
     holoUse('talk');
   }
 
+  // ---------- v2: planets are the map. Each one opens a part of the work; the sound planet plays sound ----------
+  const CATS = {
+    showreel: { title: 'Showreel', line: 'One minute across industries. Includes spec work.', ids: ['showreel'] },
+    live: { title: 'Live shoots', line: 'Filmed with a real camera and edited by me.', ids: ['night-street', 'rl1', 'rl2', 'rl3', 'rl4'] },
+    product: { title: 'Product films', line: 'AI scenes built around the real product.', ids: ['space', 'diamond', 'rl9'] },
+    ads: { title: 'AI ads and characters', line: 'Characters and stories made with AI, from the idea to the edit.', ids: ['sport', 'rl10', 'rl11', 'rl5'] },
+    music: { title: 'AI music videos', line: 'Characters and the edit, cut to the music.', ids: ['rl6', 'rl7', 'rl8'] },
+    reels: { title: 'Reels · Shorts · TikTok', line: 'Vertical films for every platform.', ids: REELS.map((r) => r.id) },
+    sound: { title: 'Sound lab', line: 'Sound is half of a film. I design it, voice it with AI and make the music, so every video comes finished.', sound: true },
+  };
+  const TRACKS = [
+    { title: 'AI voice · my cloned voice', meta: 'English · an AI clone of my voice', src: '../media/holo/narr/showreel.mp3' },
+    { title: 'Cyber metal', meta: 'Film sound', src: '../media/sound/cyber-metal.mp3' },
+    { title: 'Dark strings', meta: 'Film sound', src: '../media/sound/dark-strings.mp3' },
+    { title: 'Folk metal band', meta: 'Film sound', src: '../media/sound/folk-metal-band.mp3' },
+    { title: 'Rock girl', meta: 'Film sound', src: '../media/sound/rock-girl.mp3' },
+    { title: 'Nexus · Mild 9 Records', meta: 'My own music project · coming soon', src: null },
+  ];
+  // which planet is which part: the ringed giant, Earth, the red planet (its moon is just a moon), violet, lava, the reel giant
+  planets.forEach((p, i) => { p.o.cat = ['showreel', 'live', 'product', null, 'music', 'ads', 'reels'][i] || null; });
+  const soundPlanet = addPlanet({ kf: 1, dist: 70, right: -27, up: 9, r: 4.6, kind: 4, a: 0x0a1020, b: 0x16203a, c: 0x9fb8ff, atm: 0x8fb0ff, seed: 6.1, pull: 0.12, cat: 'sound', pr: -11, pu: 13 });
+  // an equaliser ring around it that moves with whatever plays
+  const EQ = 72, eqR = soundPlanet.o.r;
+  const eq = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0x9fb8ff, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending }), EQ);
+  eq.rotation.set(0.35, 0, 0.18);
+  soundPlanet.g.add(eq);
+  const eqM = new THREE.Matrix4(), eqQ = new THREE.Quaternion(), eqP = new THREE.Vector3(), eqS = new THREE.Vector3(), eqLv = new Float32Array(EQ);
+  placePlanets(camera.aspect < 0.8);
+
+  const navPlanets = planets.filter((p) => p.o.cat);
+  const ptags = document.getElementById('ptags');
+  navPlanets.forEach((p) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ptag';
+    b.innerHTML = '<i aria-hidden="true"></i><span></span>';
+    b.querySelector('span').textContent = CATS[p.o.cat].title;
+    b.addEventListener('click', () => enterOrbit(p));
+    b.addEventListener('pointerenter', () => snd('tick', 1));
+    ptags.append(b);
+    p.tag = b; p.tagA = 0;
+  });
+  function pickPlanet() {
+    const hit = raycaster.intersectObjects(navPlanets.filter((p) => p.g.visible).map((p) => p.body))[0];
+    return hit ? { p: navPlanets.find((p) => p.body === hit.object), distance: hit.distance } : null;
+  }
+
+  // the panel beside the planet
+  const explore = document.getElementById('explore'), exList = document.getElementById('explore-list');
+  const exTitle = document.getElementById('explore-title'), exLine = document.getElementById('explore-line'), exKicker = document.getElementById('explore-kicker');
+  const exBack = document.getElementById('explore-back');
+  function workRow(id) {
+    const i = panels.findIndex((q) => q.s.id === id);
+    const s = panels[i].s, li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'explore__item' + (s.fmt === '16:9' ? '' : ' is-tall');
+    const img = document.createElement('img'); img.src = `../media/poster/${id}.jpg`; img.alt = ''; img.loading = 'lazy';
+    const txt = document.createElement('span'); txt.className = 'explore__txt';
+    const tb = document.createElement('b'); tb.textContent = s.label;
+    const tm = document.createElement('span'); tm.textContent = s.meta;
+    txt.append(tb, tm);
+    const fm = document.createElement('em'); fm.textContent = s.fmt;
+    b.append(img, txt, fm);
+    b.addEventListener('click', () => { snd('click'); openLightbox(i); });
+    b.addEventListener('pointerenter', () => snd('tick', 1));
+    li.append(b);
+    return li;
+  }
+  function trackRow(tr, i) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'explore__item is-track'; b.disabled = !tr.src;
+    b.innerHTML = '<span class="explore__play" aria-hidden="true"><i></i><i></i><i></i></span><span class="explore__txt"><b></b><span></span></span>';
+    b.querySelector('b').textContent = tr.title; b.querySelector('.explore__txt span').textContent = tr.meta;
+    b.addEventListener('click', () => playTrack(i));
+    li.append(b);
+    return li;
+  }
+  function showExplore(cat) {
+    const c = CATS[cat];
+    exKicker.textContent = c.sound ? 'Planet · sound' : `Planet · ${c.ids.length} ${c.ids.length === 1 ? 'film' : 'films'}`;
+    exTitle.textContent = c.title; exLine.textContent = c.line;
+    exList.replaceChildren(...(c.sound ? TRACKS.map(trackRow) : c.ids.map(workRow)));
+    explore.hidden = false;
+    explore.scrollTop = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => explore.classList.add('is-on')));
+    setTimeout(() => { if (orbit) exBack.focus({ preventScroll: true }); }, 1200);
+  }
+  function hideExplore() {
+    explore.classList.remove('is-on');
+    setTimeout(() => { if (!explore.classList.contains('is-on')) explore.hidden = true; }, 500);
+  }
+  let orbit = null;
+  const lookMix = new THREE.Vector3();
+  function enterOrbit(p) {
+    if (orbit || !lb.hidden || gatePhase !== 'gone') return;
+    if (narr) stopNarr();
+    toggleFinder(false);
+    const portrait = camera.aspect < 0.8;
+    const C = p.g.position.clone(), R = p.o.r * p.g.scale.x;
+    const d = polar(...KF[Math.min(p.o.kf, KF.length - 1)].cam).sub(C).normalize();
+    const far = (p.o.ring ? 4.6 : 3.5) * (portrait ? 1.45 : 1);
+    const camPos = C.clone().addScaledVector(d, R * far).add(V3(0, R * 0.35, 0));
+    const f = C.clone().sub(camPos).normalize(), right = new THREE.Vector3().crossVectors(f, V3(0, 1, 0)).normalize();
+    // the planet sits to the right of the panel (above the panel on a phone)
+    const lookAt = portrait ? C.clone().add(V3(0, -R * 1.25, 0)) : C.clone().addScaledVector(right, -R * 1.1);
+    orbit = { p, k: 0, target: 1, camPos, look: lookAt, C, R, portrait };
+    showExplore(p.o.cat);
+    document.documentElement.classList.add('lb-open', 'in-orbit');
+    snd('release', true);
+  }
+  function exitOrbit() {
+    if (!orbit || !orbit.target) return;
+    orbit.target = 0;
+    hideExplore();
+    stopTrack();
+    snd('release', true);
+  }
+  exBack.addEventListener('click', exitOrbit);
+  let lbOpenAtKey = false;
+  window.addEventListener('keydown', () => { lbOpenAtKey = !lb.hidden; }, true);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && orbit && !lbOpenAtKey) exitOrbit(); });
+
+  // the sound planet's player: one nowPlaying at a time; the site's own sound steps out while it plays
+  let nowPlaying = null, analyser = null, freq = null;
+  function playTrack(i) {
+    const tr = TRACKS[i];
+    if (!tr.src) return;
+    const same = nowPlaying && nowPlaying.i === i;
+    stopTrack();
+    if (same) return;
+    if (narr) stopNarr();
+    const a = new Audio(tr.src);
+    if (audio) {
+      try {
+        const node = audio.createMediaElementSource(a);
+        if (!analyser) { analyser = audio.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.75; analyser.connect(audio.destination); freq = new Uint8Array(analyser.frequencyBinCount); }
+        node.connect(analyser);
+        if (audio.state === 'suspended') audio.resume();
+      } catch (e) { /* plays without the equaliser */ }
+    }
+    a.addEventListener('ended', stopTrack);
+    a.play().catch(() => {});
+    nowPlaying = { a, i };
+    if (engine && audio) engine.quiet(audio.currentTime, true);
+    exList.querySelectorAll('.is-track').forEach((b, j) => b.classList.toggle('is-playing', j === i));
+    snd('click');
+  }
+  function stopTrack() {
+    if (!nowPlaying) return;
+    nowPlaying.a.pause();
+    nowPlaying = null;
+    if (engine && audio) engine.quiet(audio.currentTime, false);
+    exList.querySelectorAll('.is-track').forEach((b) => b.classList.remove('is-playing'));
+  }
+
+  // his trail while he flies along the route
+  const HT = isSmall ? 160 : 320;
+  const htPos = new Float32Array(HT * 3), htVel = new Float32Array(HT * 3), htBirth = new Float32Array(HT).fill(-99), htSeed = new Float32Array(HT);
+  for (let i = 0; i < HT; i++) htSeed[i] = rand();
+  const htGeo = new THREE.BufferGeometry();
+  htGeo.setAttribute('position', new THREE.BufferAttribute(htPos, 3));
+  htGeo.setAttribute('aVel', new THREE.BufferAttribute(htVel, 3));
+  htGeo.setAttribute('aBirth', new THREE.BufferAttribute(htBirth, 1));
+  htGeo.setAttribute('aSeed', new THREE.BufferAttribute(htSeed, 1));
+  const holoTrail = new THREE.Points(htGeo, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: G.uTime, uPR: PR },
+    vertexShader: `attribute vec3 aVel; attribute float aBirth, aSeed; uniform float uTime, uPR; varying float vA;
+      void main(){
+        float age = uTime - aBirth;
+        vec4 mv = modelViewMatrix*vec4(position + aVel*age, 1.);
+        gl_PointSize = (2. + aSeed*4.)*uPR*(9./max(-mv.z, .5))*(1. - smoothstep(.2, 1.1, age));
+        vA = step(0., age)*(1. - smoothstep(.5, 1.1, age));
+        gl_Position = projectionMatrix*mv;
+      }`,
+    fragmentShader: `varying float vA; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vec3(.72,.85,1.), smoothstep(.5, 0., d)*vA*.8); }`,
+  }));
+  holoTrail.frustumCulled = false;
+  scene.add(holoTrail);
+  let htHead = 0;
+  const holoPrev = new THREE.Vector3(), holoV = new THREE.Vector3(), feet = new THREE.Vector3(), oF = new THREE.Vector3(), oR = new THREE.Vector3(), oU = new THREE.Vector3();
+  let holoPrevSet = false;
+
+  function updateExplore(t, dt) {
+    const live = gatePhase === 'gone' || gatePhase === 'exit';
+    if (orbit && lb.hidden) document.documentElement.classList.add('lb-open'); // a film opened from the panel unlocks the page when it closes
+    // he teleports: out on the route, back in beside the planet (on a phone he waits on the route)
+    if (orbit) {
+      const k = orbit.k;
+      const vis = k < 0.3 ? 1 - k / 0.3 : orbit.portrait ? 0 : smooth(0.55, 0.95, k);
+      if (k > 0.42 && !orbit.portrait) {
+        camera.getWorldDirection(oF); oR.crossVectors(oF, V3(0, 1, 0)).normalize(); oU.crossVectors(oR, oF);
+        holo.position.copy(camera.position).addScaledVector(oF, 10).addScaledVector(oR, 2.5).addScaledVector(oU, -2.1);
+        holo.scale.setScalar(0.6);
+        holo.lookAt(camera.position.x, holo.position.y, camera.position.z);
+      }
+      HU.uRise.value *= vis;
+      holoRing.material.uniforms.uOn.value *= vis;
+      holoBeam.material.uniforms.uAmt.value = Math.max(holoBeam.material.uniforms.uAmt.value, Math.sin(Math.min(1, vis) * Math.PI) * 0.8);
+    }
+    // the trail behind him while the route moves
+    holo.localToWorld(feet.set(0, HOLO_FEET + 0.2, 0));
+    if (!holoPrevSet) { holoPrev.copy(feet); holoPrevSet = true; }
+    holoV.copy(feet).sub(holoPrev).divideScalar(Math.max(dt, 1e-3));
+    holoPrev.copy(feet);
+    const sp = holoV.length();
+    if (holo.visible && !orbit && !lite && sp > 0.8 && sp < 80) {
+      const n = Math.min(6, Math.ceil(sp * dt * 3));
+      for (let i = 0; i < n; i++) {
+        const j = htHead;
+        htPos[j * 3] = feet.x + (rand() - 0.5) * 0.5; htPos[j * 3 + 1] = feet.y + (rand() - 0.5) * 0.2; htPos[j * 3 + 2] = feet.z + (rand() - 0.5) * 0.5;
+        htVel[j * 3] = -holoV.x * 0.12 + (rand() - 0.5) * 0.4; htVel[j * 3 + 1] = -holoV.y * 0.12 - 0.3 - rand() * 0.4; htVel[j * 3 + 2] = -holoV.z * 0.12 + (rand() - 0.5) * 0.4;
+        htBirth[j] = t;
+        htHead = (htHead + 1) % HT;
+      }
+      htGeo.attributes.position.needsUpdate = true; htGeo.attributes.aVel.needsUpdate = true; htGeo.attributes.aBirth.needsUpdate = true;
+    }
+    // planet tags: a small label above each planet on screen, so it is clear they can be opened
+    const tanF = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    navPlanets.forEach((p) => {
+      const R = p.o.r * p.g.scale.x, dist = camera.position.distanceTo(p.g.position);
+      const rPx = (R / Math.max(dist, 1e-3) / tanF) * innerHeight * 0.5;
+      tmp.copy(p.g.position).project(camera);
+      const cx = (tmp.x * 0.5 + 0.5) * innerWidth, cy = (-tmp.y * 0.5 + 0.5) * innerHeight;
+      // below the planet when it is high on the screen, above it when it is low; never past the edges
+      const ty = cy < innerHeight * 0.55 ? cy + rPx * 0.82 + 16 : cy - rPx * 0.82 - 16;
+      const on = live && !orbit && p.g.visible && lb.hidden && tmp.z < 1 && cx > -innerWidth * 0.08 && cx < innerWidth * 1.08 && cy > -innerHeight * 0.08 && cy < innerHeight * 1.02 && ty > 70 && ty < innerHeight - 80 && rPx > 14;
+      p.tagA += ((on ? 1 : 0) - p.tagA) * Math.min(1, dt * 5);
+      p.tag.style.opacity = p.tagA.toFixed(3);
+      p.tag.style.pointerEvents = p.tagA > 0.6 ? 'auto' : 'none';
+      p.tag.tabIndex = p.tagA > 0.6 ? 0 : -1;
+      const half = (p.tag.offsetWidth || 120) / 2 + 12;
+      if (p.tagA > 0.003) p.tag.style.transform = `translate3d(${Math.round(Math.min(Math.max(cx, half), innerWidth - half))}px, ${Math.round(ty)}px, 0) translate(-50%, -50%)`;
+    });
+    // the equaliser on the sound planet
+    if (analyser && nowPlaying) analyser.getByteFrequencyData(freq);
+    for (let i = 0; i < EQ; i++) {
+      const a = (i / EQ) * Math.PI * 2;
+      const target = analyser && nowPlaying ? freq[Math.floor((i % (EQ / 2)) / (EQ / 2) * 48) + 2] / 255 : 0.12 + 0.1 * Math.sin(t * 2 + i * 0.5) * Math.sin(t * 0.7 + i * 0.13);
+      eqLv[i] += (target - eqLv[i]) * Math.min(1, dt * 12);
+      const h = eqR * (0.06 + eqLv[i] * 0.7);
+      eqP.set(Math.cos(a) * eqR * 1.55, 0, Math.sin(a) * eqR * 1.55);
+      eqQ.setFromAxisAngle(V3(0, 1, 0), -a);
+      eqM.compose(eqP, eqQ, eqS.set(eqR * 0.035, h, eqR * 0.035));
+      eq.setMatrixAt(i, eqM);
+    }
+    eq.instanceMatrix.needsUpdate = true;
+    eq.rotation.y = t * 0.15;
+  }
+
+  // light mode: if the first seconds after the dive run slower than about 30 frames a second, or the phone is weak
+  let fpsN = 0, fpsT = 0, fpsDone = false;
+  function applyLite() {
+    lite = true;
+    composer = null;
+    [warp, rocks, holoTrail].forEach((o) => { o.visible = false; });
+    snowMat.visible = false;
+    meteors.forEach((m) => { m.m.visible = false; });
+    resize();
+  }
+  function watchSpeed(now, dt) {
+    if (lite || liteOff || fpsDone || CAPTURE || diveAt === null) return;
+    const since = now - diveAt;
+    if (since > 2500 && since < 6500) { fpsN++; fpsT += dt; }
+    else if (since >= 6500) { fpsDone = true; if (fpsN > 10 && fpsN / fpsT < 28) applyLite(); }
+  }
+  if (lite || (!liteOff && touchUI && /Android/i.test(navigator.userAgent) && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3))) applyLite();
+
   // ---------- Main loop ----------
   const tcEl = document.getElementById('tc');
   const depthEl = document.getElementById('depth');
@@ -3059,7 +3388,15 @@ function createSound(ctx, out) {
     const ang = Math.atan2(camPos.x, camPos.z);
     camera.position.addScaledVector(tmp.set(Math.cos(ang), 0, -Math.sin(ang)), par.x * 0.45);
     if (hold > 0) camera.position.add(tmp.set(Math.sin(t * 47) * 0.02, Math.cos(t * 39) * 0.02, 0).multiplyScalar(hold * hold));
-    camera.lookAt(look);
+    if (orbit) {
+      // flying to a planet and back: the camera leaves the route on a straight line, hyperspace does the rest
+      orbit.k = clamp01(orbit.k + (orbit.target ? 1 : -1) * dt / (reduce ? 0.3 : 1.8));
+      const oe = easeIO(orbit.k);
+      camera.position.lerp(orbit.camPos, oe);
+      lookMix.copy(look).lerp(orbit.look, oe);
+      camera.lookAt(lookMix);
+      if (orbit.k === 0 && !orbit.target) { orbit = null; document.documentElement.classList.remove('lb-open', 'in-orbit'); }
+    } else camera.lookAt(look);
     if (!reduce) camera.rotateZ(Math.sin(t * 0.19) * 0.006);
     camera.updateMatrixWorld();
 
@@ -3107,6 +3444,7 @@ function createSound(ctx, out) {
     creature.rotateX(par.y * 0.12);
     updateHolo(t, u);
     updateSpace(t, dt, u);
+    updateExplore(t, dt);
     body.rotation.y = t * 0.1;
     const dk = CAPTURE ? 0.12 : Math.min(1, dt * 4);
     LP.uDrift.value.x += (-vel.x * 0.25 - LP.uDrift.value.x) * dk;
@@ -3197,7 +3535,7 @@ function createSound(ctx, out) {
     });
     const inReels = focus >= 0 && panels[focus].kind === 'reel';
     const ringAmt = inReels ? ringIn * 0.8 : focusAmt;
-    ring.visible = ringAmt > 0.01;
+    ring.visible = ringAmt > 0.01 && !orbit;
     if (focus >= 0) setRingText(inReels ? 'Reels · Shorts · TikTok' : panels[focus].s.label);
     NAME_TINT.a.value.copy(palCur.halo);
     NAME_TINT.b.value.setRGB(LP.uArmA.value.x, LP.uArmA.value.y, LP.uArmA.value.z);
@@ -3360,10 +3698,13 @@ function createSound(ctx, out) {
     const overContact = contactTop < cur.y || gatePhase !== 'gone';
     cursor.classList.toggle('is-play', hovered !== null && !overContact);
     cursor.classList.toggle('is-off', overContact);
-    const lbl = hovered !== null ? 'Play' : canHold() ? 'Hold' : 'Scroll';
+    const pHover = hovered === null && pointerSeen && !orbit && lb.hidden && gatePhase === 'gone' && contactTop > cur.y ? pickPlanet() : null;
+    navPlanets.forEach((p) => p.tag.classList.toggle('is-hot', !!pHover && pHover.p === p));
+    const lbl = hovered !== null ? 'Play' : pHover ? 'Explore' : canHold() ? 'Hold' : 'Scroll';
     if (cursorLabel.textContent !== lbl) cursorLabel.textContent = lbl;
     cursorRing.setAttribute('stroke-dashoffset', (1 - hold).toFixed(3));
-    canvas.style.cursor = hovered !== null ? 'pointer' : '';
+    canvas.style.cursor = hovered !== null || pHover ? 'pointer' : '';
+    watchSpeed(now, dt);
     document.documentElement.classList.toggle('at-contact', contactTop < innerHeight * 0.6);
 
     backdrop.position.copy(camera.position);
